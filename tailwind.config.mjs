@@ -29,7 +29,7 @@ export default {
         "japanese-sans": ["Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "sans-serif"],
       },
       boxShadow: {
-        card: "0 18px 55px rgba(43, 65, 89, 0.1)",
+        card: "0 14px 34px rgba(24, 38, 54, 0.16), 0 4px 10px rgba(24, 38, 54, 0.08)",
       },
     },
   },

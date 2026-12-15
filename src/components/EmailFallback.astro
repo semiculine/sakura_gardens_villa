@@ -8,7 +8,7 @@ const isJapanese = language === "ja";
 ---
 
 <aside
-  class="fixed bottom-4 right-4 z-[100] w-[calc(100vw-2rem)] max-w-md rounded-2xl border border-tatami-gold/50 bg-ai-iro p-5 text-white shadow-2xl"
+  class="floating-widget fixed bottom-4 right-4 z-[100] w-[calc(100vw-2rem)] max-w-md rounded-2xl border border-tatami-gold/50 bg-ai-iro p-5 text-white shadow-2xl"
   aria-label={isJapanese ? "メール送信の補助" : "Email assistance"}
   data-email-toast
   hidden
@@ -30,7 +30,7 @@ const isJapanese = language === "ja";
     href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sakuragardensvilla@gmail.com"
     target="_blank"
     rel="noopener noreferrer"
-    class="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-sakura-deep px-5 font-bold text-white no-underline hover:bg-sakura-hover"
+    class="button-secondary mt-3 inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 bg-white px-5 font-bold text-ai-iro no-underline hover:bg-cream"
     data-email-toast-gmail
   >
     {isJapanese ? "Gmailで開く" : "Open in Gmail"}

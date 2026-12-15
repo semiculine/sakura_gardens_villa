@@ -8,7 +8,7 @@ const isJapanese = language === "ja";
 ---
 
 <aside
-  class="mt-5 space-y-4 rounded-2xl border border-tatami-gold/50 bg-cream-secondary p-5"
+  class="depth-card mt-5 space-y-4 rounded-2xl border border-tatami-gold/50 bg-cream-secondary p-5"
   aria-label={isJapanese ? "メール送信の代替方法" : "Email sending alternatives"}
   data-inquiry-fallback
   hidden
@@ -22,14 +22,14 @@ const isJapanese = language === "ja";
       href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sakuragardensvilla@gmail.com"
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex min-h-12 items-center justify-center rounded-full bg-sakura-deep px-5 text-center font-bold text-white no-underline hover:bg-sakura-hover"
+      class="button-secondary inline-flex min-h-12 items-center justify-center rounded-full border border-ai-iro/25 bg-white px-5 text-center font-bold text-ai-iro no-underline hover:bg-cream"
       data-inquiry-gmail
     >
       {isJapanese ? "Gmailで開く" : "Open in Gmail"}
     </a>
     <button
       type="button"
-      class="inline-flex min-h-12 items-center justify-center rounded-full border border-ai-iro/30 bg-white px-5 font-bold text-ai-iro hover:bg-cream"
+      class="button-secondary inline-flex min-h-12 items-center justify-center rounded-full border border-ai-iro/30 bg-white px-5 font-bold text-ai-iro hover:bg-cream"
       data-copy-inquiry
     >
       {isJapanese ? "メッセージと宛先をコピー" : "Copy Message & Address"}

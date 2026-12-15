@@ -116,7 +116,7 @@ html[lang="en"] .page-header-pattern::before {
 .editorial-card {
   border: 1px solid rgb(var(--tatami-gold) / 0.35);
   border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(43, 65, 89, 0.06), 0 2px 6px rgba(43, 65, 89, 0.04);
+  box-shadow: 0 4px 14px rgba(36, 52, 71, 0.06), 0 1px 3px rgba(36, 52, 71, 0.04);
   overflow: hidden;
   position: relative;
   transition: box-shadow 0.35s ease, transform 0.35s ease;
@@ -131,19 +131,19 @@ html[lang="en"] .page-header-pattern::before {
 }
 
 .editorial-card:hover {
-  box-shadow: 0 12px 28px rgba(43, 65, 89, 0.1), 0 4px 10px rgba(43, 65, 89, 0.05);
-  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(36, 52, 71, 0.11), 0 4px 8px rgba(36, 52, 71, 0.05);
+  transform: translateY(-4px);
 }
 
 .depth-card {
   border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(43, 65, 89, 0.06), 0 2px 6px rgba(43, 65, 89, 0.04);
+  box-shadow: 0 4px 14px rgba(36, 52, 71, 0.06), 0 1px 3px rgba(36, 52, 71, 0.04);
   transition: box-shadow 0.35s ease, transform 0.35s ease;
 }
 
 .depth-card:hover {
-  box-shadow: 0 12px 28px rgba(43, 65, 89, 0.1), 0 4px 10px rgba(43, 65, 89, 0.05);
-  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(36, 52, 71, 0.11), 0 4px 8px rgba(36, 52, 71, 0.05);
+  transform: translateY(-4px);
 }
 
 .care-checklist-item {
@@ -159,14 +159,7 @@ html[lang="en"] .page-header-pattern::before {
 
 .gallery-frame {
   border-radius: 14px;
-  box-shadow: 0 6px 20px rgba(43, 65, 89, 0.06), 0 2px 6px rgba(43, 65, 89, 0.04);
   overflow: hidden;
-  transition: box-shadow 0.45s ease, transform 0.45s ease;
-}
-
-.gallery-frame:hover {
-  box-shadow: 0 12px 28px rgba(43, 65, 89, 0.1), 0 4px 10px rgba(43, 65, 89, 0.05);
-  transform: translateY(-3px);
 }
 
 .gallery-image {
@@ -177,12 +170,108 @@ html[lang="en"] .page-header-pattern::before {
   transform: scale(1.03);
 }
 
+.media-frame {
+  box-shadow: 0 14px 34px rgba(24, 38, 54, 0.16), 0 4px 10px rgba(24, 38, 54, 0.08);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.media-frame:hover {
+  box-shadow: 0 18px 40px rgba(24, 38, 54, 0.2), 0 6px 14px rgba(24, 38, 54, 0.1);
+  transform: translateY(-3px);
+}
+
+.media-frame-dark {
+  box-shadow: 0 18px 40px rgba(12, 20, 30, 0.32);
+}
+
+.media-frame-dark:hover {
+  box-shadow: 0 20px 44px rgba(12, 20, 30, 0.38);
+}
+
+.callout-banner {
+  box-shadow: 0 10px 30px rgba(36, 52, 71, 0.08), 0 2px 6px rgba(36, 52, 71, 0.04);
+}
+
+.site-header {
+  box-shadow: 0 2px 6px rgba(36, 52, 71, 0.06), 0 6px 16px rgba(36, 52, 71, 0.04);
+}
+
+.floating-widget {
+  box-shadow: 0 18px 40px rgba(12, 20, 30, 0.32), 0 4px 10px rgba(24, 38, 54, 0.12);
+}
+
+dialog[data-lightbox] {
+  box-shadow: 0 18px 40px rgba(12, 20, 30, 0.32), 0 4px 10px rgba(24, 38, 54, 0.12);
+}
+
+button:not(.gallery-image-trigger) {
+  box-shadow: 0 2px 6px rgba(36, 52, 71, 0.08);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+button:not(.gallery-image-trigger):hover {
+  box-shadow: 0 6px 16px rgba(36, 52, 71, 0.14);
+  transform: translateY(-2px);
+}
+
+button:not(.gallery-image-trigger):active {
+  box-shadow: 0 1px 3px rgba(36, 52, 71, 0.2);
+  transform: translateY(0) scale(0.98);
+}
+
+a.bg-sakura-deep,
+button.bg-sakura-deep {
+  box-shadow: 0 2px 5px rgba(36, 52, 71, 0.14), 0 6px 16px rgba(184, 74, 57, 0.24);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+a.bg-sakura-deep:hover,
+button.bg-sakura-deep:hover {
+  box-shadow: 0 4px 10px rgba(36, 52, 71, 0.18), 0 10px 22px rgba(184, 74, 57, 0.32);
+  transform: translateY(-2px);
+}
+
+a.bg-sakura-deep:active,
+button.bg-sakura-deep:active {
+  box-shadow: 0 1px 3px rgba(36, 52, 71, 0.2);
+  transform: translateY(0) scale(0.98);
+}
+
+.button-secondary {
+  box-shadow: 0 2px 6px rgba(36, 52, 71, 0.08);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.button-secondary:hover {
+  box-shadow: 0 6px 16px rgba(36, 52, 71, 0.14);
+  transform: translateY(-2px);
+}
+
+.button-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.button-secondary-dark {
+  box-shadow: 0 4px 14px rgba(15, 25, 38, 0.22);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.button-secondary-dark:hover {
+  box-shadow: 0 6px 16px rgba(36, 52, 71, 0.14);
+  transform: translateY(-2px);
+}
+
+.button-secondary-dark:active {
+  transform: translateY(0) scale(0.98);
+}
+
 [data-tour-form] input,
 [data-tour-form] select,
 [data-tour-form] textarea,
 [data-ja-inquiry-form] input,
 [data-ja-inquiry-form] select,
 [data-ja-inquiry-form] textarea {
+  box-shadow: 0 1px 3px rgba(36, 52, 71, 0.05);
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -193,7 +282,7 @@ html[lang="en"] .page-header-pattern::before {
 [data-ja-inquiry-form] select:focus,
 [data-ja-inquiry-form] textarea:focus {
   border-color: rgb(var(--ai-iro));
-  box-shadow: 0 0 0 3px rgb(var(--ai-iro) / 0.12);
+  box-shadow: 0 0 0 3px rgb(var(--ai-iro) / 0.12), 0 3px 8px rgba(36, 52, 71, 0.12);
   outline: none;
 }
 

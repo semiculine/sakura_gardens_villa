@@ -35,7 +35,7 @@ const photos = [
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-gallery-grid>
       {photos.map((photo) => (
-        <figure class="gallery-item gallery-frame bg-white" data-category={photo.category}>
+        <figure class="gallery-item gallery-frame media-frame bg-white" data-category={photo.category}>
           <button type="button" class="gallery-image-trigger block w-full text-left" data-lightbox-trigger data-src={photo.src} data-alt={photo.alt} aria-label={`Enlarge image: ${photo.label}`}>
             <!-- TODO: Replace illustrative placeholder with a real, consented facility photo. -->
             <img src={photo.src} alt={photo.alt} class="gallery-image aspect-[1.25/1] w-full object-cover" loading="lazy" />
