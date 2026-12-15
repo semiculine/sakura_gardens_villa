@@ -3,6 +3,9 @@ export default {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
+      screens: {
+        nav: "900px",
+      },
       colors: {
         cream: "rgb(var(--washi) / <alpha-value>)",
         "cream-secondary": "rgb(var(--washi-cream) / <alpha-value>)",

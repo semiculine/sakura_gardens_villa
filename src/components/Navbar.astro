@@ -8,11 +8,12 @@ interface Props {
 const { language = "en" } = Astro.props;
 const englishHomeHref = sitePath("/home/");
 const homeHref = sitePath(language === "ja" ? "/ja#home" : "/home/");
+const isJapanese = language === "ja";
 const navItems = language === "ja"
   ? [
       { label: "ホーム", href: "/ja#home" },
-      { label: "ケア", href: "/ja#services" },
-      { label: "施設の雰囲気", href: "/ja#gallery" },
+      { label: "ケア内容", href: "/ja#care" },
+      { label: "施設の雰囲気", href: "/ja#atmosphere" },
       { label: "お問い合わせ", href: "/ja#contact" },
     ]
   : [
@@ -29,10 +30,9 @@ const routePath = Astro.url.pathname.startsWith(basePath)
   ? `/${Astro.url.pathname.slice(basePath.length)}`
   : Astro.url.pathname;
 const currentPath = routePath.replace(/\/$/, "") || "/";
-const isJapanese = language === "ja";
 ---
 
-<header class="sticky top-0 z-50 border-b border-ai-iro/10 bg-cream/95 backdrop-blur-md">
+<header class:list={["sticky top-0 z-50 border-b border-ai-iro/10 backdrop-blur-md", isJapanese ? "bg-cream/95" : "bg-cream/85"]}>
   <div class="navbar-inner mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 py-3 sm:gap-5 sm:px-8 lg:px-10">
     <a href={homeHref} class="navbar-brand flex min-h-12 shrink-0 items-center gap-1 no-underline sm:gap-3" aria-label={isJapanese ? "日本語ページのトップへ" : "Sakura Gardens Villa home"}>
       <img src={sitePath("/images/sakura-mark.svg")} width="42" height="42" alt="" aria-hidden="true" class="navbar-mark h-8 w-8 shrink-0 sm:h-[42px] sm:w-[42px]" />
@@ -42,7 +42,7 @@ const isJapanese = language === "ja";
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+    <nav class:list={["hidden items-center", isJapanese ? "gap-0.5 nav:flex" : "gap-1 lg:flex"]} aria-label="Main navigation">
       {navItems.map((item) => {
         const path = item.href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
         const active = currentPath === path && (!isJapanese || item.label === "ホーム");
@@ -50,7 +50,8 @@ const isJapanese = language === "ja";
           <a
             href={sitePath(item.href)}
             class:list={[
-              "flex min-h-12 items-center rounded-full px-4 text-base font-semibold no-underline transition-colors hover:bg-cream-secondary hover:text-ai-iro",
+              "flex min-h-12 items-center whitespace-nowrap rounded-full text-base font-semibold no-underline transition-colors hover:bg-cream-secondary hover:text-ai-iro",
+              isJapanese ? "px-1.5" : "px-4",
               active ? "bg-cream-secondary text-ai-iro" : "text-charcoal/80",
             ]}
             aria-current={active ? "page" : undefined}
@@ -62,25 +63,28 @@ const isJapanese = language === "ja";
       <a
         href={isJapanese ? englishHomeHref : sitePath("/ja")}
         lang={isJapanese ? "en" : "ja"}
-        class="inline-flex min-h-12 items-center justify-center gap-1 rounded-full border border-ai-iro/25 bg-cream-secondary px-4 font-bold text-ai-iro no-underline transition hover:border-ai-iro/50 hover:bg-white"
+        class="inline-flex min-h-12 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-ai-iro/25 bg-cream-secondary px-2 font-bold text-ai-iro no-underline transition hover:border-ai-iro/50 hover:bg-white"
         aria-label={isJapanese ? "Switch to English" : "日本語で表示"}
       >
         {isJapanese ? "English" : <><span class="font-japanese">日本語</span><span aria-hidden="true">/</span><span>JP</span></>}
       </a>
       <a
         href={sitePath(isJapanese ? "/ja#contact" : "/contact#tour-request")}
-        class="ml-2 inline-flex min-h-12 items-center justify-center rounded-full bg-sakura-deep px-5 font-bold text-white no-underline shadow-sm transition hover:bg-sakura-hover"
+        class:list={[
+          "ml-1 inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-sakura-deep font-bold text-white no-underline shadow-sm transition hover:bg-sakura-hover",
+          isJapanese ? "px-2" : "px-5",
+        ]}
       >
-        {isJapanese ? "見学を相談" : "Schedule a Tour"}
+        {isJapanese ? "見学予約" : "Schedule a Tour"}
       </a>
     </nav>
 
-    <div class="navbar-mobile-controls flex items-center gap-1 lg:hidden">
+    <div class:list={["navbar-mobile-controls flex items-center gap-1", isJapanese ? "nav:hidden" : "lg:hidden"]}>
       <a
         href={sitePath(isJapanese ? "/ja#contact" : "/contact#tour-request")}
         class="navbar-mobile-visit inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-full bg-sakura-deep px-2 text-sm font-bold text-white no-underline transition hover:bg-sakura-hover"
       >
-        {isJapanese ? "見学を相談" : "Visit us"}
+        {isJapanese ? "見学予約" : "Visit us"}
       </a>
       <button
         type="button"
@@ -99,7 +103,7 @@ const isJapanese = language === "ja";
 
   <nav
     id="mobile-navigation"
-    class="border-t border-ai-iro/10 bg-cream px-5 py-3 lg:hidden"
+    class:list={["border-t border-ai-iro/10 bg-cream px-5 py-3", isJapanese ? "nav:hidden" : "lg:hidden"]}
     aria-label={isJapanese ? "モバイルナビゲーション" : "Mobile navigation"}
     data-mobile-menu
     hidden

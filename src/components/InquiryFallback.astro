@@ -1,0 +1,45 @@
+---
+interface Props {
+  language: "en" | "ja";
+}
+
+const { language } = Astro.props;
+const isJapanese = language === "ja";
+---
+
+<aside
+  class="mt-5 space-y-4 rounded-2xl border border-tatami-gold/50 bg-cream-secondary p-5"
+  aria-label={isJapanese ? "メール送信の代替方法" : "Email sending alternatives"}
+  data-inquiry-fallback
+  hidden
+>
+  <div>
+    <h3 class="text-xl font-semibold text-ai-iro">{isJapanese ? "送信方法をお選びください" : "Choose how to send your message"}</h3>
+    <p class="mt-2 text-base leading-relaxed text-charcoal/80" role="status" aria-live="polite" aria-atomic="true" data-inquiry-open-status></p>
+  </div>
+  <div class="flex flex-col gap-3 sm:flex-row">
+    <a
+      href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sakuragardensvilla@gmail.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex min-h-12 items-center justify-center rounded-full bg-sakura-deep px-5 text-center font-bold text-white no-underline hover:bg-sakura-hover"
+      data-inquiry-gmail
+    >
+      {isJapanese ? "Gmailで開く" : "Open in Gmail"}
+    </a>
+    <button
+      type="button"
+      class="inline-flex min-h-12 items-center justify-center rounded-full border border-ai-iro/30 bg-white px-5 font-bold text-ai-iro hover:bg-cream"
+      data-copy-inquiry
+    >
+      {isJapanese ? "メッセージと宛先をコピー" : "Copy Message & Address"}
+    </button>
+  </div>
+  <p class="text-base font-semibold text-ai-iro" role="status" aria-live="polite" aria-atomic="true" data-inquiry-copy-status></p>
+  <p class="text-base leading-relaxed text-charcoal/80">
+    {isJapanese
+      ? "メールアプリが開かない場合は、Gmailで開くか、コピーした宛先と内容をお使いのメールアプリに貼り付けてください。お電話でのご相談も承ります: "
+      : "If your email app didn't open automatically, use Open in Gmail or paste the copied address and message into your email app. You can also call "}
+    <a class="whitespace-nowrap font-bold text-ai-iro underline underline-offset-4" href="tel:+16698697070">(669) 869-7070</a>.
+  </p>
+</aside>

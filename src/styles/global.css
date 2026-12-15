@@ -11,6 +11,32 @@
   --vermilion-hover: 158 59 44;
   --sakura: 232 180 188;
   --tatami-gold: 197 168 128;
+  --seigaiha-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%232B4159' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M-30 60a30 30 0 0 1 60 0M30 60a30 30 0 0 1 60 0M90 60a30 30 0 0 1 60 0M0 60a30 30 0 0 1 60 0M60 60a30 30 0 0 1 60 0'/%3E%3C/g%3E%3C/svg%3E");
+  --seigaiha-dark-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23C5A880' stroke-opacity='0.05' stroke-width='1'%3E%3Cpath d='M-30 60a30 30 0 0 1 60 0M30 60a30 30 0 0 1 60 0M90 60a30 30 0 0 1 60 0M0 60a30 30 0 0 1 60 0M60 60a30 0 0 1 60 0'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+body.english-pattern-page {
+  background-attachment: fixed;
+  background-image: var(--seigaiha-tile);
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-size: 120px 60px;
+}
+
+.seigaiha-dark-pattern {
+  background-attachment: fixed;
+  background-image: var(--seigaiha-dark-tile);
+  background-position: 0 0;
+  background-repeat: repeat;
+  background-size: 120px 60px;
+}
+
+.pattern-tint-washi {
+  background-color: rgb(var(--washi) / 0.92);
+}
+
+.pattern-tint-cream {
+  background-color: rgb(var(--washi-cream) / 0.88);
 }
 
 .page-header-pattern,
@@ -41,7 +67,6 @@
 .pattern-asanoha::before {
   content: "";
   inset: 0;
-  opacity: 0.05;
   pointer-events: none;
   position: absolute;
   z-index: 0;
@@ -49,14 +74,30 @@
 
 .page-header-pattern::before,
 .pattern-seigaiha::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%232B4159' stroke-width='1'%3E%3Cpath d='M-30 60a30 30 0 0 1 60 0M30 60a30 30 0 0 1 60 0M90 60a30 30 0 0 1 60 0M0 60a30 30 0 0 1 60 0M60 60a30 30 0 0 1 60 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--seigaiha-tile);
   background-repeat: repeat;
   background-size: 120px 60px;
 }
 
 .pattern-asanoha::before {
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%232B4159' stroke-width='1'%3E%3Cpath d='M40 0 0 40l40 40 40-40L40 0ZM40 0v80M0 40h80M12 12l56 56M68 12 12 68M20 20l20 20 20-20M20 60l20-20 20 20'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 80px 80px;
+}
+
+html[lang="en"] .page-header-pattern {
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom right,
+    rgb(var(--washi-cream) / 0.92) 0%,
+    rgb(var(--washi) / 0.92) 50%,
+    rgb(var(--sakura) / 0.25) 100%
+  );
+}
+
+html[lang="en"] .page-header-pattern::before {
+  background-attachment: fixed;
+  background-position: 0 0;
 }
 
 .crest-badge {

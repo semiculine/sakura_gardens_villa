@@ -1,6 +1,7 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import EmailFallback from "../components/EmailFallback.astro";
 import { sitePath } from "../utils/sitePath";
 import "../styles/global.css";
 
@@ -52,13 +53,14 @@ const canonicalUrl = new URL(
     />
     <title>{pageTitle}</title>
   </head>
-  <body class:list={["bg-cream", lang === "ja" ? "font-japanese-sans" : "font-sans", "text-charcoal", "antialiased"]}>
+  <body class:list={["bg-cream", lang === "ja" ? "font-japanese-sans" : "font-sans", lang === "en" && "english-pattern-page", "text-charcoal", "antialiased"]}>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <Navbar language={lang} />
     <main id="main-content">
       <slot />
     </main>
     <Footer language={lang} />
+    <EmailFallback language={lang} />
   </body>
 </html>
 
