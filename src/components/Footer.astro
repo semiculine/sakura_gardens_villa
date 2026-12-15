@@ -6,10 +6,12 @@ interface Props {
 }
 
 const { language = "en" } = Astro.props;
+const homeHref = sitePath(language === "ja" ? "/ja#home" : "/home/");
 const links = language === "ja"
   ? [
       { label: "ホーム", href: "/ja#home" },
       { label: "ケア・サービス", href: "/ja#services" },
+      { label: "施設の雰囲気", href: "/ja#gallery" },
       { label: "お問い合わせ", href: "/ja#contact" },
     ]
   : [
@@ -23,7 +25,7 @@ const links = language === "ja"
 <footer class="bg-ai-iro text-white">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr] lg:px-10 lg:py-16">
     <div>
-      <a href={sitePath("/home/")} class="inline-flex min-h-12 items-center gap-3 no-underline">
+      <a href={homeHref} class="inline-flex min-h-12 items-center gap-3 no-underline">
         <img src={sitePath("/images/sakura-mark.svg")} width="42" height="42" alt="" aria-hidden="true" />
         <span class="font-heading text-2xl font-bold text-white">Sakura Gardens Villa</span>
       </a>

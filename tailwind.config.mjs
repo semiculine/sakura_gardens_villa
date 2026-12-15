@@ -23,6 +23,7 @@ export default {
         heading: ["Cormorant Garamond", "Georgia", "serif"],
         sans: ["DM Sans", "Arial", "sans-serif"],
         japanese: ["Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "serif"],
+        "japanese-sans": ["Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "sans-serif"],
       },
       boxShadow: {
         card: "0 18px 55px rgba(43, 65, 89, 0.1)",
