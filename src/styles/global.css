@@ -1,3 +1,53 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --washi: 250 247 242;
+  --washi-cream: 243 236 225;
+  --sumi: 35 35 35;
+  --ai-iro: 43 65 89;
+  --vermilion: 184 74 57;
+  --vermilion-hover: 158 59 44;
+  --sakura: 232 180 188;
+  --tatami-gold: 197 168 128;
+}
+
+.pattern-seigaiha,
+.pattern-asanoha {
+  isolation: isolate;
+  position: relative;
+}
+
+.pattern-seigaiha::before,
+.pattern-asanoha::before {
+  content: "";
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.pattern-seigaiha::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%232B4159' stroke-width='1'%3E%3Cpath d='M-30 60a30 30 0 0 1 60 0M30 60a30 30 0 0 1 60 0M90 60a30 30 0 0 1 60 0M0 60a30 30 0 0 1 60 0M60 60a30 30 0 0 1 60 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 60px;
+}
+
+.pattern-asanoha::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%232B4159' stroke-width='1'%3E%3Cpath d='M40 0 0 40l40 40 40-40L40 0ZM40 0v80M0 40h80M12 12l56 56M68 12 12 68M20 20l20 20 20-20M20 60l20-20 20 20'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.crest-badge {
+  align-items: center;
+  background: rgb(var(--washi));
+  border: 1px solid rgb(var(--tatami-gold));
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 3px rgb(var(--washi)), inset 0 0 0 4px rgb(var(--tatami-gold) / 0.45);
+  display: inline-flex;
+  flex: none;
+  height: 3.5rem;
+  justify-content: center;
+  width: 3.5rem;
+}

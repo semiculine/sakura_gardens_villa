@@ -7,20 +7,21 @@ import { sitePath } from "../utils/sitePath";
   title="Sakura Gardens Villa"
   description="Discover Sakura Gardens Villa, a welcoming Japanese and Asian residential care home in Campbell, California. Explore our approach and schedule a personal tour."
 >
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-sage-pale via-cream to-rose-pale"></div>
-    <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:py-20">
+  <section class="pattern-seigaiha relative isolate overflow-hidden bg-gradient-to-br from-cream-secondary via-cream to-sakura/25">
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:py-20">
       <div class="max-w-2xl">
-        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-sage/20 bg-white/70 px-4 py-2 text-sm font-bold tracking-wide text-sage">
-          <span class="h-2 w-2 rounded-full bg-sakura-deep"></span>
-          A residential care home in Campbell, California
+        <p class="mb-5 inline-flex min-h-12 items-center gap-2 rounded-full border border-ai-iro/15 bg-white/85 px-4 py-2 text-base font-bold tracking-wide text-ai-iro">
+          <span class="h-2 w-2 rounded-full bg-sakura-deep" aria-hidden="true"></span>
+          <span class="font-japanese whitespace-nowrap" lang="ja">おもてなし</span>
+          <span aria-hidden="true">·</span>
+          <span>Heartfelt Hospitality</span>
         </p>
         <h1 class="text-5xl font-semibold text-sage-dark sm:text-6xl lg:text-7xl">A little more like home. A lot more like family.</h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-charcoal/80">
-          At Sakura Gardens Villa, compassionate care and the comfort of familiar traditions come together in a peaceful, welcoming home for older adults.
+          At our Campbell home, compassionate care and the comfort of familiar Japanese and Asian traditions come together in a peaceful, welcoming place for older adults.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={sitePath("/contact#tour-request")} class="inline-flex min-h-14 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline shadow-md transition hover:bg-[#A95458]">
+          <a href={sitePath("/contact#tour-request")} class="inline-flex min-h-14 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline shadow-md transition hover:bg-sakura-hover">
             Schedule a Tour
           </a>
           <a href={sitePath("/services")} class="inline-flex min-h-14 items-center justify-center rounded-full border border-sage/40 bg-white/60 px-7 text-lg font-bold text-sage-dark no-underline transition hover:bg-white">
@@ -33,34 +34,106 @@ import { sitePath } from "../utils/sitePath";
         </div>
       </div>
 
-      <figure class="relative mx-auto w-full max-w-2xl">
-        <!-- TODO: Replace with an actual Sakura Gardens Villa garden photo. -->
-        <img
-          src={sitePath("/images/garden.svg")}
-          alt="Illustration of a quiet garden path, green trees, and a small pond"
-          class="aspect-[1.16/1] w-full rounded-[2rem] object-cover shadow-card"
-          fetchpriority="high"
-        />
-        <figcaption class="absolute -bottom-5 left-5 right-5 rounded-2xl border border-white/80 bg-white/95 p-4 shadow-card sm:left-auto sm:right-6 sm:max-w-xs sm:p-5">
-          <span class="block text-sm font-bold uppercase tracking-[0.16em] text-sakura-deep">A place to feel at ease</span>
+      <figure class="relative mx-auto w-full max-w-2xl overflow-hidden rounded-[2rem] border border-tatami-gold/40 bg-cream-secondary shadow-card">
+        <svg class="aspect-[1.16/1] w-full" viewBox="0 0 900 760" role="img" aria-labelledby="courtyard-title courtyard-description" xmlns="http://www.w3.org/2000/svg">
+          <title id="courtyard-title">A peaceful Japanese courtyard garden</title>
+          <desc id="courtyard-description">Cherry blossoms arch over a stone lantern, bamboo, stepping stones, koi pond ripples, and the edge of a warm wooden engawa porch.</desc>
+          <defs>
+            <linearGradient id="courtyard-sky" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="#FAF7F2" />
+              <stop offset="1" stop-color="#E9D9CB" />
+            </linearGradient>
+            <linearGradient id="courtyard-pond" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#B8D0CB" />
+              <stop offset="1" stop-color="#718F91" />
+            </linearGradient>
+            <linearGradient id="engawa-wood" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="#B98562" />
+              <stop offset="1" stop-color="#81553E" />
+            </linearGradient>
+          </defs>
+          <rect width="900" height="760" fill="#F3ECE1" />
+          <rect width="900" height="470" fill="url(#courtyard-sky)" />
+          <circle cx="676" cy="146" r="52" fill="#E8B4BC" opacity=".35" />
+          <path d="M0 360Q170 295 330 350T640 338t260 14v150H0Z" fill="#D8D6C7" />
+          <path d="M0 420Q180 352 370 415t330-2 200 10v120H0Z" fill="#C5CBB9" />
+          <path d="M0 500Q180 420 385 485t295 4 220 0v271H0Z" fill="#D5CDBB" />
+
+          <g fill="none" stroke="#675044" stroke-linecap="round">
+            <path d="M-25 113Q125 174 243 202t279 14" stroke-width="12" />
+            <path d="M150 177q-31-55-64-77m99 101q24-62 62-91m46 100q-2-58 31-96m42 101q34-50 73-64" stroke-width="5" />
+          </g>
+          <g fill="#E8B4BC" stroke="#FAF7F2" stroke-width="4">
+            <circle cx="92" cy="96" r="17" /><circle cx="126" cy="102" r="14" /><circle cx="108" cy="130" r="16" />
+            <circle cx="239" cy="105" r="17" /><circle cx="271" cy="116" r="14" /><circle cx="250" cy="139" r="16" />
+            <circle cx="371" cy="106" r="17" /><circle cx="402" cy="116" r="14" /><circle cx="383" cy="140" r="16" />
+            <circle cx="501" cy="134" r="15" /><circle cx="528" cy="143" r="13" /><circle cx="511" cy="163" r="14" />
+          </g>
+          <g fill="#E8B4BC" opacity=".9">
+            <path d="M574 191q10-14 17 0-7 13-17 0Zm-68 67q10-14 17 0-7 13-17 0Zm-157-16q10-14 17 0-7 13-17 0Zm-255 42q10-14 17 0-7 13-17 0Z" />
+          </g>
+
+          <g fill="none" stroke="#597466" stroke-linecap="round">
+            <path d="M782 171v301M824 132v360M866 197v282" stroke-width="9" />
+            <path d="M782 229q-42-34-60-29m60 59q36-43 60-47m-18-28q-39-29-53-57m53 111q40-36 62-37m-86 143q-34-28-55-26m55 55q36-33 61-35m47-77q-35-31-53-30m53 61q29-32 48-36" stroke-width="5" />
+          </g>
+
+          <path d="M390 515Q594 442 900 505v255H485q44-116-95-245Z" fill="url(#courtyard-pond)" />
+          <g fill="none" stroke="#EDF2E9" stroke-linecap="round" opacity=".78">
+            <path d="M540 584q111-38 226-4m-188 46q128-34 247 0m-164 44q96-24 182 1" stroke-width="5" />
+            <path d="M695 551q50-15 104-2" stroke-width="3" />
+          </g>
+          <g fill="#B84A39" opacity=".85">
+            <path d="M743 622q25-21 50 0-25 22-50 0Zm-9 0-17-12 3 12-3 12Zm20-1q10-10 21 0-11 10-21 0Z" />
+          </g>
+          <g fill="#C5A880" stroke="#F3ECE1" stroke-width="5">
+            <ellipse cx="451" cy="544" rx="35" ry="15" />
+            <ellipse cx="404" cy="588" rx="30" ry="13" />
+            <ellipse cx="369" cy="632" rx="26" ry="11" />
+          </g>
+
+          <g transform="translate(602 331)">
+            <path d="M14 36 42 18l28 18-6 7H20Z" fill="#8A8376" />
+            <path d="M20 43h44v8H20Zm9 8h26v31H29Zm-7 31h40v8H22Zm-8 8h56v8H14Z" fill="#AAA391" stroke="#756F65" stroke-width="3" stroke-linejoin="round" />
+            <path d="M41 54v22" stroke="#F3ECE1" stroke-width="3" />
+          </g>
+
+          <path d="M0 566h337l182 194H0Z" fill="url(#engawa-wood)" />
+          <g fill="none" stroke="#D7AE8C" stroke-width="5" opacity=".85">
+            <path d="M0 601h371M0 646h413M0 691h456M0 736h498" />
+          </g>
+          <path d="M0 555h342l18 15H0Z" fill="#6E4839" />
+          <path d="M0 549h340" stroke="#C5A880" stroke-width="7" />
+        </svg>
+        <figcaption class="absolute bottom-4 left-4 right-4 rounded-2xl border border-tatami-gold/45 bg-cream/95 p-4 shadow-card sm:bottom-6 sm:left-auto sm:right-6 sm:max-w-xs sm:p-5">
+          <span class="block font-japanese text-base font-semibold leading-snug text-ai-iro"><span lang="ja">安らぎの住まい</span> <span class="font-sans font-bold">· A Place to Feel at Ease</span></span>
           <span class="mt-1 block font-heading text-2xl font-semibold leading-tight text-sage-dark">Gentle days, familiar comforts.</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="border-y border-charcoal/5 bg-white" aria-label="At a glance">
-    <div class="mx-auto grid max-w-7xl divide-y divide-charcoal/10 px-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-10">
+  <section class="pattern-asanoha relative isolate border-y border-tatami-gold/40 bg-cream-secondary" aria-label="At a glance">
+    <div class="relative z-10 mx-auto grid max-w-7xl divide-y divide-ai-iro/10 px-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 lg:px-10">
       <div class="flex min-h-28 items-center gap-4 py-5 md:justify-center md:px-4">
-        <span class="text-3xl" aria-hidden="true">⌂</span>
+        <svg class="h-12 w-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="m4 21 20-14 20 14M9 19v22h30V19M17 41V26h14v15M17 31h14m-7-5v15" stroke="#2B4159" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="m8 18 4-3m24 0 4 3" stroke="#B84A39" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
         <p class="text-base font-semibold leading-snug">Residential care in a<br />home-like setting</p>
       </div>
       <div class="flex min-h-28 items-center gap-4 py-5 md:justify-center md:px-4">
-        <span class="text-3xl" aria-hidden="true">♡</span>
+        <svg class="h-12 w-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="m5 28 12-5 7 3 8-7 7 1-10 11-9 2-8-3-5 2m25-8 5-2 5 5c-5 8-13 13-23 15-7-1-13-4-18-9" stroke="#2B4159" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="m17 23 5 4m7 4 6 1" stroke="#B84A39" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
         <p class="text-base font-semibold leading-snug">Personal support, with<br />dignity at every step</p>
       </div>
       <div class="flex min-h-28 items-center gap-4 py-5 md:justify-center md:px-4">
-        <span class="text-3xl" aria-hidden="true">✿</span>
+        <svg class="h-12 w-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M12 27h24c0 8-5 14-12 14s-12-6-12-14Zm-3 0h30m-20 18h16M18 20c0-3 3-3 3-7m7 7c0-3 3-3 3-7m4-1 7 10" stroke="#2B4159" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M22 18c0-3 3-3 3-7" stroke="#B84A39" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
         <p class="text-base font-semibold leading-snug">Japanese, Asian &amp;<br />Western meals and culture</p>
       </div>
     </div>
@@ -68,29 +141,45 @@ import { sitePath } from "../utils/sitePath";
 
   <section class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-24">
     <div class="mx-auto max-w-3xl text-center">
-      <p class="text-sm font-bold uppercase tracking-[0.2em] text-sakura-deep">Care that feels personal</p>
+      <p class="font-japanese text-base font-semibold tracking-wide text-ai-iro"><span lang="ja">真心のケア</span> <span class="font-sans text-sm font-bold uppercase tracking-[0.12em] text-sakura-deep">· Care That Feels Personal</span></p>
       <h2 class="mt-3 text-4xl font-semibold text-sage-dark sm:text-5xl">The little things make a home</h2>
       <p class="mt-5 text-lg leading-relaxed text-charcoal/75">
         We believe a good day is made of familiar routines, kind conversation, nourishing food, and the freedom to be yourself. Our team learns what matters to each resident and builds care around it.
       </p>
     </div>
     <div class="mt-11 grid gap-5 md:grid-cols-3">
-      <article class="rounded-3xl border border-charcoal/5 bg-white p-7 shadow-card">
-        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-pale text-2xl" aria-hidden="true">☼</span>
+      <article class="rounded-3xl border border-tatami-gold/45 bg-white p-7 shadow-card">
+        <span class="crest-badge" aria-hidden="true">
+          <svg class="h-8 w-8" viewBox="0 0 40 40" fill="none">
+            <path d="M6 22 20 12l14 10m-24-1v12h20V21m-13 12V24h7v9m-15-6h5m14 0h-5" stroke="#2B4159" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="m10 19 3-2m14 0 3 2" stroke="#B84A39" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
         <h3 class="mt-5 text-2xl font-semibold text-sage-dark">Thoughtful daily care</h3>
         <p class="mt-3 text-lg leading-relaxed text-charcoal/75">A helping hand with daily routines, medication support, and attentive supervision—delivered with patience and respect.</p>
         <a class="mt-4 inline-flex items-center font-bold text-sage underline underline-offset-4" href={sitePath("/services")}>See how we care <span aria-hidden="true">&nbsp;→</span></a>
       </article>
-      <article class="rounded-3xl border border-charcoal/5 bg-white p-7 shadow-card">
-        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-pale text-2xl" aria-hidden="true">茶</span>
+      <article class="rounded-3xl border border-tatami-gold/45 bg-white p-7 shadow-card">
+        <span class="crest-badge" aria-hidden="true">
+          <svg class="h-8 w-8" viewBox="0 0 40 40" fill="none">
+            <path d="M9 22h22c0 7-5 12-11 12S9 29 9 22Zm-3 0h28m-17 14h10m-12-20c0-3 3-3 3-6m6 6c0-3 3-3 3-6m2 1 6 9" stroke="#2B4159" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M18 18c0-3 3-3 3-6" stroke="#B84A39" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </span>
         <h3 class="mt-5 text-2xl font-semibold text-sage-dark">Food with familiar flavor</h3>
-        <p class="mt-3 text-lg leading-relaxed text-charcoal/75">Enjoy Japanese, Asian, and Western favorites prepared with residents’ preferences, dietary needs, and mealtime comfort in mind.</p>
+        <p class="mt-3 text-lg leading-relaxed text-charcoal/75">Home-cooked Japanese and Asian comfort meals sit alongside Western favorites. From miso soup and steamed rice to grilled fish and seasonal <em>wagashi</em> with tea, each meal can reflect personal tastes and dietary needs.</p>
         <a class="mt-4 inline-flex items-center font-bold text-sage underline underline-offset-4" href={sitePath("/services#meals")}>Discover dining <span aria-hidden="true">&nbsp;→</span></a>
       </article>
-      <article class="rounded-3xl border border-charcoal/5 bg-white p-7 shadow-card">
-        <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sand text-2xl" aria-hidden="true">❀</span>
+      <article class="rounded-3xl border border-tatami-gold/45 bg-white p-7 shadow-card">
+        <span class="crest-badge" aria-hidden="true">
+          <svg class="h-8 w-8" viewBox="0 0 40 40" fill="none">
+            <path d="M20 20c-4-10-12-8-9-2 2 4 6 4 9 2Zm0 0c-2-11 6-14 8-7 1 4-3 7-8 7Zm0 0c9-6 15 0 9 5-4 2-7-1-9-5Zm0 0c7 8 2 14-4 9-3-3 0-7 4-9Zm0 0c-10 3-13-4-6-7 4-2 7 1 6 7Z" stroke="#2B4159" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="20" cy="20" r="2" fill="#B84A39" />
+            <path d="M20 22v10m0 0-5 4m5-4 5 4" stroke="#2B4159" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </span>
         <h3 class="mt-5 text-2xl font-semibold text-sage-dark">Meaningful moments</h3>
-        <p class="mt-3 text-lg leading-relaxed text-charcoal/75">Gentle activities, shared stories, music, and time outdoors invite connection while honoring each person’s pace and interests.</p>
+        <p class="mt-3 text-lg leading-relaxed text-charcoal/75">Afternoon <em>ocha</em>, music, gentle movement, and garden walks make room for connection. Bilingual English/Japanese staff help celebrate traditions such as <em>Oshōgatsu</em>, <em>Obon</em>, and cherry blossom viewing, at each resident’s pace.</p>
         <a class="mt-4 inline-flex items-center font-bold text-sage underline underline-offset-4" href={sitePath("/about")}>Meet our philosophy <span aria-hidden="true">&nbsp;→</span></a>
       </article>
     </div>
@@ -99,7 +188,7 @@ import { sitePath } from "../utils/sitePath";
   <section class="bg-sage-dark text-white">
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1fr_1fr] lg:px-10 lg:py-20">
       <div>
-        <p class="text-sm font-bold uppercase tracking-[0.2em] text-rose-pale">A glimpse of home</p>
+        <p class="font-japanese text-base font-semibold tracking-wide text-cream-secondary"><span lang="ja">日々の暮らし</span> <span class="font-sans text-sm font-bold uppercase tracking-[0.12em]">· A Glimpse of Home</span></p>
         <h2 class="mt-3 text-4xl font-semibold sm:text-5xl">A calm corner to call your own</h2>
         <p class="mt-5 text-lg leading-relaxed text-white/80">From shared meals to peaceful garden moments, discover the spaces and details that make life here feel warm and familiar.</p>
         <a href={sitePath("/gallery")} class="mt-7 inline-flex min-h-12 items-center rounded-full border border-white/60 px-6 font-bold text-white no-underline transition hover:bg-white hover:text-sage-dark">View the gallery</a>
@@ -118,7 +207,7 @@ import { sitePath } from "../utils/sitePath";
         <h2 class="mt-2 text-4xl font-semibold text-sage-dark">Let’s make room for a conversation.</h2>
         <p class="mt-4 text-lg leading-relaxed text-charcoal/80">We’d be glad to answer your questions, learn what your family needs, and show you around at a pace that feels comfortable.</p>
       </div>
-      <a href={sitePath("/contact#tour-request")} class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline transition hover:bg-[#A95458]">Plan a visit</a>
+      <a href={sitePath("/contact#tour-request")} class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline transition hover:bg-sakura-hover">Plan a visit</a>
     </div>
   </section>
 </BaseLayout>
