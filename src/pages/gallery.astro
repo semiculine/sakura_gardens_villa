@@ -35,10 +35,10 @@ const photos = [
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-gallery-grid>
       {photos.map((photo) => (
-        <figure class="gallery-item group overflow-hidden rounded-3xl bg-white shadow-card" data-category={photo.category}>
-          <button type="button" class="block w-full overflow-hidden text-left" data-lightbox-trigger data-src={photo.src} data-alt={photo.alt} aria-label={`Enlarge image: ${photo.label}`}>
+        <figure class="gallery-item gallery-frame bg-white" data-category={photo.category}>
+          <button type="button" class="gallery-image-trigger block w-full text-left" data-lightbox-trigger data-src={photo.src} data-alt={photo.alt} aria-label={`Enlarge image: ${photo.label}`}>
             <!-- TODO: Replace illustrative placeholder with a real, consented facility photo. -->
-            <img src={photo.src} alt={photo.alt} class="aspect-[1.25/1] w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" />
+            <img src={photo.src} alt={photo.alt} class="gallery-image aspect-[1.25/1] w-full object-cover" loading="lazy" />
           </button>
           <figcaption class="px-5 py-4">
             <span class="text-xs font-bold uppercase tracking-[0.16em] text-sakura-deep">{photo.category}</span>
@@ -50,9 +50,9 @@ const photos = [
     <p class="mt-8 text-base leading-relaxed text-charcoal/65">We’re preparing a collection of current facility photos. In the meantime, the images above are illustrations to help you picture the feeling of a calm, welcoming home.</p>
   </section>
 
-  <dialog class="m-auto w-[min(92vw,1000px)] max-w-none rounded-3xl border-0 bg-charcoal p-3 text-white shadow-2xl backdrop:bg-charcoal/80" aria-label="Enlarged gallery image" data-lightbox>
+  <dialog class="m-auto w-[min(92vw,1000px)] max-w-none rounded-2xl border-0 bg-charcoal p-3 text-white shadow-2xl backdrop:bg-charcoal/80" aria-labelledby="lightbox-caption" data-lightbox>
     <div class="flex items-center justify-between gap-4 px-2 pb-2">
-      <p class="text-sm text-white/80" data-lightbox-caption>Gallery image</p>
+      <p id="lightbox-caption" class="text-sm text-white/80" data-lightbox-caption>Gallery image</p>
       <button type="button" class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-white/15 font-bold text-white hover:bg-white/25" aria-label="Close enlarged image" data-lightbox-close>✕</button>
     </div>
     <img src={sitePath("/images/garden.svg")} alt="" class="max-h-[78vh] w-full rounded-2xl object-contain" data-lightbox-image />
@@ -65,6 +65,7 @@ const photos = [
     const lightboxImage = document.querySelector<HTMLImageElement>("[data-lightbox-image]");
     const lightboxCaption = document.querySelector<HTMLElement>("[data-lightbox-caption]");
     const closeButton = document.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+    let activeTrigger: HTMLButtonElement | null = null;
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
@@ -90,6 +91,7 @@ const photos = [
     document.querySelectorAll<HTMLButtonElement>("[data-lightbox-trigger]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         if (!lightbox || !lightboxImage || !lightboxCaption) return;
+        activeTrigger = trigger;
         lightboxImage.src = trigger.dataset.src ?? "";
         lightboxImage.alt = trigger.dataset.alt ?? "";
         lightboxCaption.textContent = trigger.getAttribute("aria-label")?.replace("Enlarge image: ", "") ?? "Gallery image";
@@ -99,6 +101,15 @@ const photos = [
     });
 
     closeButton?.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !lightbox?.open) return;
+      event.preventDefault();
+      closeLightbox();
+    });
+    lightbox?.addEventListener("close", () => {
+      activeTrigger?.focus();
+      activeTrigger = null;
+    });
     lightbox?.addEventListener("click", (event) => {
       if (event.target === lightbox) closeLightbox();
     });

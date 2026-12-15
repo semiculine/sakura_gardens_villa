@@ -112,3 +112,113 @@ html[lang="en"] .page-header-pattern::before {
   justify-content: center;
   width: 3.5rem;
 }
+
+.editorial-card {
+  border: 1px solid rgb(var(--tatami-gold) / 0.35);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(43, 65, 89, 0.06), 0 2px 6px rgba(43, 65, 89, 0.04);
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.editorial-card::before {
+  background-color: rgb(var(--tatami-gold));
+  content: "";
+  height: 3px;
+  inset: 0 0 auto;
+  position: absolute;
+}
+
+.editorial-card:hover {
+  box-shadow: 0 12px 28px rgba(43, 65, 89, 0.1), 0 4px 10px rgba(43, 65, 89, 0.05);
+  transform: translateY(-3px);
+}
+
+.depth-card {
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(43, 65, 89, 0.06), 0 2px 6px rgba(43, 65, 89, 0.04);
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.depth-card:hover {
+  box-shadow: 0 12px 28px rgba(43, 65, 89, 0.1), 0 4px 10px rgba(43, 65, 89, 0.05);
+  transform: translateY(-3px);
+}
+
+.care-checklist-item {
+  border-radius: 8px;
+  padding: 0.5rem;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.care-checklist-item:hover {
+  background-color: rgba(197, 168, 128, 0.1);
+  transform: translateX(3px);
+}
+
+.gallery-frame {
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(43, 65, 89, 0.06), 0 2px 6px rgba(43, 65, 89, 0.04);
+  overflow: hidden;
+  transition: box-shadow 0.45s ease, transform 0.45s ease;
+}
+
+.gallery-frame:hover {
+  box-shadow: 0 12px 28px rgba(43, 65, 89, 0.1), 0 4px 10px rgba(43, 65, 89, 0.05);
+  transform: translateY(-3px);
+}
+
+.gallery-image {
+  transition: transform 0.45s ease;
+}
+
+.gallery-frame:hover .gallery-image {
+  transform: scale(1.03);
+}
+
+[data-tour-form] input,
+[data-tour-form] select,
+[data-tour-form] textarea,
+[data-ja-inquiry-form] input,
+[data-ja-inquiry-form] select,
+[data-ja-inquiry-form] textarea {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-tour-form] input:focus,
+[data-tour-form] select:focus,
+[data-tour-form] textarea:focus,
+[data-ja-inquiry-form] input:focus,
+[data-ja-inquiry-form] select:focus,
+[data-ja-inquiry-form] textarea:focus {
+  border-color: rgb(var(--ai-iro));
+  box-shadow: 0 0 0 3px rgb(var(--ai-iro) / 0.12);
+  outline: none;
+}
+
+.reveal {
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+html.reveal-enabled .reveal:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.reveal-enabled .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal-stagger > .reveal:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.reveal-stagger > .reveal:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.reveal-stagger > .reveal:nth-child(4) {
+  transition-delay: 240ms;
+}
