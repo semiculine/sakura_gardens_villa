@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800">
+  <defs>
+    <linearGradient id="fuji-sky" x1="0" x2="0" y2="1">
+      <stop stop-color="#DCE8EA"/>
+      <stop offset="1" stop-color="#F7E8D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="800" fill="url(#fuji-sky)"/>
+  <circle cx="760" cy="194" r="78" fill="#D98A8C" opacity=".82"/>
+  <path d="M116 566 434 174q32-40 66 0l348 392v152H116Z" fill="#7890A0"/>
+  <path d="m389 231 45-57q32-40 66 0l57 65-42-17-33 34-44-31-31 31Z" fill="#FAF8F5"/>
+  <path d="M116 566q170-59 317 0t415-3v155H116Z" fill="#8DA07F"/>
+  <path d="M0 628q206-66 383 5t617-10v177H0Z" fill="#657E5E"/>
+  <path d="M0 736q204-51 450 6t550-7v65H0Z" fill="#4F6D50"/>
+  <path d="M495 800q-30-152 57-221 83 63 57 221" fill="#725C48"/>
+  <path d="M551 800V617" stroke="#4F6D50" stroke-width="18"/>
+  <g fill="#4F6D50">
+    <path d="M128 700q-6-128 67-183 72 56 65 183Z"/>
+    <path d="M742 702q-4-117 66-170 70 53 64 170Z"/>
+    <path d="M822 732q-5-95 54-138 57 44 52 138Z"/>
+  </g>
+  <g fill="#D98A8C">
+    <circle cx="101" cy="333" r="13"/><circle cx="137" cy="365" r="10"/><circle cx="186" cy="337" r="12"/>
+    <circle cx="856" cy="373" r="13"/><circle cx="896" cy="342" r="10"/><circle cx="933" cy="386" r="12"/>
+  </g>
+  <g fill="#F2D9D8"><circle cx="118" cy="333" r="5"/><circle cx="872" cy="373" r="5"/></g>
+</svg>

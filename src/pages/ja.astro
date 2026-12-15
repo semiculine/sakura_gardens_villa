@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import InquiryFallback from "../components/InquiryFallback.astro";
 import TsuboniwaIllustration from "../components/TsuboniwaIllustration.astro";
+import { japanesePreviewPhotos } from "../data/galleryPhotos";
 import { sitePath } from "../utils/sitePath";
 ---
 
@@ -82,33 +83,20 @@ import { sitePath } from "../utils/sitePath";
         <h2 class="mt-3 text-3xl font-semibold text-ai-iro sm:text-4xl">安心できる、なじみのある空間を。</h2>
         <p class="mt-5 text-lg leading-relaxed text-charcoal/80">日々の暮らしを彩る居室やお食事、庭でのひとときをご紹介します。</p>
       </div>
-      <div class="mt-9 grid gap-5 md:grid-cols-3">
-        <figure class="depth-card overflow-hidden border border-tatami-gold/35 bg-white">
-          <!-- TODO: Replace this illustration with a current, consented facility photo. -->
-          <img src={sitePath("/images/common-room.svg")} alt="植物と椅子のある共有リビングを描いたイラスト" class="aspect-[1.25/1] w-full object-cover" loading="lazy" />
-          <figcaption class="p-6">
-            <h3 class="text-2xl font-semibold text-ai-iro">居室・リビング</h3>
-            <p class="mt-3 text-lg leading-relaxed text-charcoal/80">明るく落ち着いた居室や共有スペースで、安心してゆったりとお過ごしいただける環境づくりを大切にしています。</p>
-          </figcaption>
-        </figure>
-        <figure class="depth-card overflow-hidden border border-tatami-gold/35 bg-white">
-          <!-- TODO: Replace this illustration with a current, consented facility photo. -->
-          <img src={sitePath("/images/dining-room.svg")} alt="食卓に食事が用意された様子を描いたイラスト" class="aspect-[1.25/1] w-full object-cover" loading="lazy" />
-          <figcaption class="p-6">
-            <h3 class="text-2xl font-semibold text-ai-iro">家庭的なお食事</h3>
-            <p class="mt-3 text-lg leading-relaxed text-charcoal/80">日本・アジア・洋食を取り入れたお食事をご用意し、お一人おひとりの好みや食事上のご希望にも配慮いたします。</p>
-          </figcaption>
-        </figure>
-        <figure class="depth-card overflow-hidden border border-tatami-gold/35 bg-white">
-          <!-- TODO: Replace this illustration with a current, consented facility photo. -->
-          <img src={sitePath("/images/courtyard.svg")} alt="花の咲く枝と小道のある中庭を描いたイラスト" class="aspect-[1.25/1] w-full object-cover" loading="lazy" />
-          <figcaption class="p-6">
-            <h3 class="text-2xl font-semibold text-ai-iro">季節の行事と庭園</h3>
-            <p class="mt-3 text-lg leading-relaxed text-charcoal/80">庭でのひとときや季節の行事を通じて、お正月やお盆、お花見など、なじみ深い文化を大切にしています。</p>
-          </figcaption>
-        </figure>
+      <div class="mt-9 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {japanesePreviewPhotos.map((photo) => (
+          <figure class="media-frame overflow-hidden border border-tatami-gold/35 bg-white">
+            <!-- TODO: Replace this illustration with a current, consented photo from the legacy gallery and update its English and Japanese alt text. -->
+            <img src={photo.src} alt={photo.altJa} class="aspect-[1.25/1] w-full object-cover" loading="lazy" />
+            <figcaption class="p-6">
+              <h3 class="text-2xl font-semibold text-ai-iro">{photo.titleJa}</h3>
+              <p class="mt-3 text-lg leading-relaxed text-charcoal/80">{photo.descriptionJa}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-      <p class="mt-6 text-base leading-relaxed text-charcoal/70">掲載画像は雰囲気をお伝えするためのイラストで、実際の施設写真ではありません。施設の様子はぜひご見学の際にご覧ください。</p>
+      <p class="mt-6 text-base leading-relaxed text-charcoal/70">掲載画像はイメージをお伝えするイラストで、実際の施設写真ではありません。実際の施設写真や日本文化の写真を追加する際は、画像と代替テキストを差し替えてください。</p>
+      <a href={sitePath("/ja/gallery/")} class="button-secondary mt-6 inline-flex min-h-12 items-center justify-center rounded-full border border-ai-iro/25 bg-white px-6 font-bold text-ai-iro no-underline hover:bg-cream">ギャラリーの写真をもっと見る</a>
     </div>
   </section>
 
@@ -124,10 +112,10 @@ import { sitePath } from "../utils/sitePath";
         <address class="depth-card border border-tatami-gold/35 bg-white p-7 not-italic">
           <h3 class="text-2xl font-semibold text-ai-iro">Sakura Gardens Villa, LLC</h3>
           <p class="mt-4 text-lg leading-relaxed text-charcoal/80">531 N. Central Avenue<br />Campbell, CA 95008</p>
+          <p class="mt-2 text-base font-semibold text-ai-iro">カリフォルニア州 RCFE ライセンス #435202531</p>
           <a href="tel:+16698697070" class="mt-3 inline-flex min-h-12 items-center text-xl font-bold text-ai-iro underline underline-offset-4">(669) 869-7070</a>
           <a href="mailto:sakuragardensvilla@gmail.com" class="flex min-h-12 items-center break-all font-semibold text-ai-iro underline underline-offset-4">sakuragardensvilla@gmail.com</a>
           <p class="mt-3 text-base text-charcoal/75">Fax: (408) 379-4109</p>
-          <p class="mt-4 border-t border-tatami-gold/50 pt-4 text-base font-semibold text-ai-iro">カリフォルニア州 RCFE ライセンス #435202531</p>
           <div class="media-frame mt-5 overflow-hidden rounded-[14px]">
             <iframe
               title="Sakura Gardens Villa 地図 (531 N. Central Avenue, Campbell, CA 95008)"

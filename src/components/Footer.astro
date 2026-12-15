@@ -32,14 +32,12 @@ const links = language === "ja"
       {language === "ja" ? (
         <>
           <p class="mt-4 max-w-md text-base leading-relaxed text-white/75">日本語でのご相談も承ります。ご本人らしさを大切に、あたたかく丁寧な暮らしを支えるケアホームです。</p>
-          <p class="mt-5 text-sm font-semibold text-white/90">カリフォルニア州 RCFE ライセンス #435202531</p>
         </>
       ) : (
         <>
           <p class="mt-4 max-w-md text-base leading-relaxed text-white/75">
             A warm, family-oriented residential care home where Japanese and Asian traditions meet thoughtful, personalized care.
           </p>
-          <p class="mt-5 text-sm font-semibold text-white/90">California RCFE License #435202531</p>
         </>
       )}
     </div>
@@ -63,6 +61,9 @@ const links = language === "ja"
         {language === "ja" && <p>住所</p>}
         <p>531 N. Central Avenue</p>
         <p>Campbell, CA 95008</p>
+        <p class="pt-1 text-sm font-semibold text-white/90">
+          {language === "ja" ? "カリフォルニア州 RCFE ライセンス #435202531" : "California RCFE License #435202531"}
+        </p>
         <p class="pt-2">
           <a class="inline-flex min-h-12 items-center text-white underline underline-offset-4 hover:text-rose-pale" href="tel:+16698697070">
             {language === "ja" ? "電話 (669) 869-7070" : "(669) 869-7070"}

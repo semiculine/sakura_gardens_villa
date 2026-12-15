@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import TsuboniwaIllustration from "./TsuboniwaIllustration.astro";
+import { homePreviewPhotos } from "../data/galleryPhotos";
 import { sitePath } from "../utils/sitePath";
 ---
 
@@ -140,10 +141,14 @@ import { sitePath } from "../utils/sitePath";
         <p class="mt-5 text-lg leading-relaxed text-white/80">From shared meals to peaceful garden moments, discover the spaces and details that make life here feel warm and familiar.</p>
         <a href={sitePath("/gallery")} class="button-secondary-dark mt-7 inline-flex min-h-12 items-center rounded-full border border-white/60 px-6 font-bold text-white no-underline transition hover:bg-white hover:text-sage-dark">View the gallery</a>
       </div>
-      <a href={sitePath("/gallery")} class="media-frame media-frame-dark group block overflow-hidden rounded-[1.75rem]">
-        <!-- TODO: Replace with an actual photo of the villa's common spaces. -->
-        <img src={sitePath("/images/common-room.svg")} alt="Illustration of a sunlit shared living room with plants and comfortable chairs" class="home-preview-image aspect-[1.45/1] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" />
-      </a>
+      <div class="grid grid-cols-2 gap-3 sm:gap-4">
+        {homePreviewPhotos.map((photo) => (
+          <a href={sitePath("/gallery")} class="media-frame media-frame-dark group block overflow-hidden rounded-[1.25rem] border border-white/20 bg-cream-secondary">
+            <!-- TODO: Replace this illustration with a current, consented facility or cultural photo and update its English and Japanese alt text. -->
+            <img src={photo.src} alt={photo.altEn} class="aspect-[1.25/1] w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" />
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
