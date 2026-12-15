@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { sitePath } from "../utils/sitePath";
 
 const careItems = [
   "Assistance with bathing, dressing, grooming, and personal hygiene",
@@ -48,7 +49,7 @@ const careItems = [
     <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 lg:px-10 lg:py-20">
       <figure class="order-2 md:order-1">
         <!-- TODO: Replace with an actual photo of a resident meal or dining area. -->
-        <img src="/images/dining-room.svg" alt="Illustration of a welcoming dining table set for a shared meal" class="aspect-[1.25/1] w-full rounded-[2rem] object-cover shadow-card" loading="lazy" />
+        <img src={sitePath("/images/dining-room.svg")} alt="Illustration of a welcoming dining table set for a shared meal" class="aspect-[1.25/1] w-full rounded-[2rem] object-cover shadow-card" loading="lazy" />
       </figure>
       <div class="order-1 md:order-2">
         <p class="text-sm font-bold uppercase tracking-[0.18em] text-sakura-deep">Dining &amp; nutrition</p>
@@ -99,7 +100,7 @@ const careItems = [
         <h2 class="text-3xl font-semibold text-sage-dark sm:text-4xl">Let’s talk about the care your family needs.</h2>
         <p class="mt-2 text-lg text-charcoal/75">Every question is welcome. We’re here to help you explore your options.</p>
       </div>
-      <a href="/contact#tour-request" class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline hover:bg-[#A95458]">Talk with our team</a>
+      <a href={sitePath("/contact#tour-request")} class="inline-flex min-h-14 shrink-0 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline hover:bg-[#A95458]">Talk with our team</a>
     </div>
   </section>
 </BaseLayout>

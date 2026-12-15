@@ -1,13 +1,14 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { sitePath } from "../utils/sitePath";
 
 const photos = [
-  { src: "/images/garden.svg", alt: "Illustration of a quiet garden path with trees and a pond", category: "Gardens", label: "A peaceful garden path" },
-  { src: "/images/courtyard.svg", alt: "Illustration of a small courtyard with flowering branches and a stone walkway", category: "Gardens", label: "A place to pause outdoors" },
-  { src: "/images/common-room.svg", alt: "Illustration of a comfortable shared living room with chairs and green plants", category: "Common areas", label: "Comfortable shared spaces" },
-  { src: "/images/dining-room.svg", alt: "Illustration of a dining table set for a welcoming shared meal", category: "Common areas", label: "A welcoming dining room" },
-  { src: "/images/bedroom.svg", alt: "Illustration of a calm bedroom with a neatly made bed and soft morning light", category: "Rooms", label: "A restful room" },
-  { src: "/images/garden.svg", alt: "Illustration of a leafy garden and stepping stones", category: "Gardens", label: "Green views and fresh air" },
+  { src: sitePath("/images/garden.svg"), alt: "Illustration of a quiet garden path with trees and a pond", category: "Gardens", label: "A peaceful garden path" },
+  { src: sitePath("/images/courtyard.svg"), alt: "Illustration of a small courtyard with flowering branches and a stone walkway", category: "Gardens", label: "A place to pause outdoors" },
+  { src: sitePath("/images/common-room.svg"), alt: "Illustration of a comfortable shared living room with chairs and green plants", category: "Common areas", label: "Comfortable shared spaces" },
+  { src: sitePath("/images/dining-room.svg"), alt: "Illustration of a dining table set for a welcoming shared meal", category: "Common areas", label: "A welcoming dining room" },
+  { src: sitePath("/images/bedroom.svg"), alt: "Illustration of a calm bedroom with a neatly made bed and soft morning light", category: "Rooms", label: "A restful room" },
+  { src: sitePath("/images/garden.svg"), alt: "Illustration of a leafy garden and stepping stones", category: "Gardens", label: "Green views and fresh air" },
 ];
 ---
 
@@ -54,7 +55,7 @@ const photos = [
       <p class="text-sm text-white/80" data-lightbox-caption>Gallery image</p>
       <button type="button" class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-white/15 font-bold text-white hover:bg-white/25" aria-label="Close enlarged image" data-lightbox-close>✕</button>
     </div>
-    <img src="/images/garden.svg" alt="" class="max-h-[78vh] w-full rounded-2xl object-contain" data-lightbox-image />
+    <img src={sitePath("/images/garden.svg")} alt="" class="max-h-[78vh] w-full rounded-2xl object-contain" data-lightbox-image />
   </dialog>
 
   <script>

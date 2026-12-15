@@ -4,6 +4,18 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      target:
+        description: Preview on GitHub Pages or publish to the custom domain after DNS cutover
+        required: true
+        type: choice
+        options:
+          - preview
+          - custom-domain
+        default: preview
+
+env:
+  PAGES_BASE: ${{ github.event_name == 'workflow_dispatch' && inputs.target == 'custom-domain' && '/' || '/sakura_gardens_villa' }}
 
 permissions:
   contents: read
@@ -29,6 +41,9 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
+      - name: Add custom domain to artifact
+        if: ${{ env.PAGES_BASE == '/' }}
+        run: echo "sakuragardensvilla.com" > dist/CNAME
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
