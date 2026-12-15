@@ -1,0 +1,81 @@
+---
+interface Props {
+  language?: "en" | "ja";
+}
+
+const { language = "en" } = Astro.props;
+const links = language === "ja"
+  ? [
+      { label: "ホーム", href: "/ja#home" },
+      { label: "ケア・サービス", href: "/ja#services" },
+      { label: "お問い合わせ", href: "/ja#contact" },
+    ]
+  : [
+      { label: "About our home", href: "/about" },
+      { label: "Care & services", href: "/services" },
+      { label: "Photo gallery", href: "/gallery" },
+      { label: "Schedule a visit", href: "/contact#tour-request" },
+    ];
+---
+
+<footer class="bg-[#263126] text-white">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1fr] lg:px-10 lg:py-16">
+    <div>
+      <a href="/" class="inline-flex min-h-12 items-center gap-3 no-underline">
+        <img src="/images/sakura-mark.svg" width="42" height="42" alt="" aria-hidden="true" />
+        <span class="font-heading text-2xl font-bold text-white">Sakura Gardens Villa</span>
+      </a>
+      {language === "ja" ? (
+        <>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-white/75">日本語でのご相談も承ります。ご本人らしさを大切に、あたたかく丁寧な暮らしを支えるケアホームです。</p>
+          <p class="mt-5 text-sm font-semibold text-white/90">カリフォルニア州 RCFE ライセンス #435202531</p>
+        </>
+      ) : (
+        <>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-white/75">
+            A warm, family-oriented residential care home where Japanese and Asian traditions meet thoughtful, personalized care.
+          </p>
+          <p class="mt-5 text-sm font-semibold text-white/90">California RCFE License #435202531</p>
+        </>
+      )}
+    </div>
+
+    <div>
+      <h2 class="font-heading text-2xl font-semibold">{language === "ja" ? "ご案内" : "Explore"}</h2>
+      <ul class="mt-4 space-y-2">
+        {links.map((link) => (
+          <li>
+            <a class="inline-flex min-h-12 items-center text-base text-white/80 underline-offset-4 hover:text-white hover:underline" href={link.href}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-heading text-2xl font-semibold">{language === "ja" ? "お問い合わせ" : "We’d love to meet you"}</h2>
+      <address class="mt-4 space-y-1 not-italic text-base leading-relaxed text-white/80">
+        {language === "ja" && <p>住所</p>}
+        <p>531 N. Central Avenue</p>
+        <p>Campbell, CA 95008</p>
+        <p class="pt-2">
+          <a class="inline-flex min-h-12 items-center text-white underline underline-offset-4 hover:text-rose-pale" href="tel:+16698697070">
+            {language === "ja" ? "電話 (669) 869-7070" : "(669) 869-7070"}
+          </a>
+        </p>
+        <p>
+          <a class="inline-flex min-h-12 items-center break-all text-white underline underline-offset-4 hover:text-rose-pale" href="mailto:sakuragardensvilla@gmail.com">
+            sakuragardensvilla@gmail.com
+          </a>
+        </p>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-white/15">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-5 text-sm text-white/65 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+      <p>© {new Date().getFullYear()} Sakura Gardens Villa, LLC. {language === "ja" ? "無断転載を禁じます。" : "All rights reserved."}</p>
+      <p>{language === "ja" ? "その人らしさを大切にするケアを。" : "Care is personal. Home is here."}</p>
+    </div>
+  </div>
+</footer>

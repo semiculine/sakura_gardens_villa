@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const photos = [
+  { src: "/images/garden.svg", alt: "Illustration of a quiet garden path with trees and a pond", category: "Gardens", label: "A peaceful garden path" },
+  { src: "/images/courtyard.svg", alt: "Illustration of a small courtyard with flowering branches and a stone walkway", category: "Gardens", label: "A place to pause outdoors" },
+  { src: "/images/common-room.svg", alt: "Illustration of a comfortable shared living room with chairs and green plants", category: "Common areas", label: "Comfortable shared spaces" },
+  { src: "/images/dining-room.svg", alt: "Illustration of a dining table set for a welcoming shared meal", category: "Common areas", label: "A welcoming dining room" },
+  { src: "/images/bedroom.svg", alt: "Illustration of a calm bedroom with a neatly made bed and soft morning light", category: "Rooms", label: "A restful room" },
+  { src: "/images/garden.svg", alt: "Illustration of a leafy garden and stepping stones", category: "Gardens", label: "Green views and fresh air" },
+];
+---
+
+<BaseLayout
+  title="Photo Gallery"
+  description="Browse a gallery of garden, common area, and room illustrations while we prepare current photos of Sakura Gardens Villa."
+>
+  <section class="bg-sage-pale">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-sakura-deep">A glimpse of our home</p>
+      <h1 class="mt-3 max-w-3xl text-5xl font-semibold text-sage-dark sm:text-6xl">Spaces made for comfort and connection.</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/80">Explore the kinds of spaces that make a residential home feel welcoming. These are locally created illustrations, not photographs of the facility; please visit us to see Sakura Gardens Villa in person.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16" aria-labelledby="gallery-heading">
+    <h2 id="gallery-heading" class="sr-only">Gallery images</h2>
+    <div class="mb-8 flex flex-wrap gap-3" role="group" aria-label="Filter gallery images">
+      <button type="button" class="min-h-12 rounded-full bg-sage px-5 font-bold text-white" aria-pressed="true" data-filter="All">All spaces</button>
+      <button type="button" class="min-h-12 rounded-full border border-sage/30 bg-white px-5 font-semibold text-sage-dark hover:bg-sage-pale" aria-pressed="false" data-filter="Gardens">Gardens</button>
+      <button type="button" class="min-h-12 rounded-full border border-sage/30 bg-white px-5 font-semibold text-sage-dark hover:bg-sage-pale" aria-pressed="false" data-filter="Common areas">Common areas</button>
+      <button type="button" class="min-h-12 rounded-full border border-sage/30 bg-white px-5 font-semibold text-sage-dark hover:bg-sage-pale" aria-pressed="false" data-filter="Rooms">Rooms</button>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-gallery-grid>
+      {photos.map((photo) => (
+        <figure class="gallery-item group overflow-hidden rounded-3xl bg-white shadow-card" data-category={photo.category}>
+          <button type="button" class="block w-full overflow-hidden text-left" data-lightbox-trigger data-src={photo.src} data-alt={photo.alt} aria-label={`Enlarge image: ${photo.label}`}>
+            <!-- TODO: Replace illustrative placeholder with a real, consented facility photo. -->
+            <img src={photo.src} alt={photo.alt} class="aspect-[1.25/1] w-full object-cover transition duration-500 group-hover:scale-[1.04]" loading="lazy" />
+          </button>
+          <figcaption class="px-5 py-4">
+            <span class="text-xs font-bold uppercase tracking-[0.16em] text-sakura-deep">{photo.category}</span>
+            <span class="mt-1 block font-heading text-2xl font-semibold text-sage-dark">{photo.label}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-8 text-base leading-relaxed text-charcoal/65">We’re preparing a collection of current facility photos. In the meantime, the images above are illustrations to help you picture the feeling of a calm, welcoming home.</p>
+  </section>
+
+  <dialog class="m-auto w-[min(92vw,1000px)] max-w-none rounded-3xl border-0 bg-charcoal p-3 text-white shadow-2xl backdrop:bg-charcoal/80" aria-label="Enlarged gallery image" data-lightbox>
+    <div class="flex items-center justify-between gap-4 px-2 pb-2">
+      <p class="text-sm text-white/80" data-lightbox-caption>Gallery image</p>
+      <button type="button" class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full bg-white/15 font-bold text-white hover:bg-white/25" aria-label="Close enlarged image" data-lightbox-close>✕</button>
+    </div>
+    <img src="/images/garden.svg" alt="" class="max-h-[78vh] w-full rounded-2xl object-contain" data-lightbox-image />
+  </dialog>
+
+  <script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    const galleryItems = document.querySelectorAll<HTMLElement>(".gallery-item");
+    const lightbox = document.querySelector<HTMLDialogElement>("[data-lightbox]");
+    const lightboxImage = document.querySelector<HTMLImageElement>("[data-lightbox-image]");
+    const lightboxCaption = document.querySelector<HTMLElement>("[data-lightbox-caption]");
+    const closeButton = document.querySelector<HTMLButtonElement>("[data-lightbox-close]");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.filter;
+        filterButtons.forEach((filterButton) => {
+          const isSelected = filterButton === button;
+          filterButton.setAttribute("aria-pressed", String(isSelected));
+          filterButton.classList.toggle("bg-sage", isSelected);
+          filterButton.classList.toggle("text-white", isSelected);
+          filterButton.classList.toggle("bg-white", !isSelected);
+          filterButton.classList.toggle("text-sage-dark", !isSelected);
+        });
+        galleryItems.forEach((item) => {
+          item.hidden = selected !== "All" && item.dataset.category !== selected;
+        });
+      });
+    });
+
+    const closeLightbox = () => {
+      if (lightbox?.open) lightbox.close();
+    };
+
+    document.querySelectorAll<HTMLButtonElement>("[data-lightbox-trigger]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        if (!lightbox || !lightboxImage || !lightboxCaption) return;
+        lightboxImage.src = trigger.dataset.src ?? "";
+        lightboxImage.alt = trigger.dataset.alt ?? "";
+        lightboxCaption.textContent = trigger.getAttribute("aria-label")?.replace("Enlarge image: ", "") ?? "Gallery image";
+        lightbox.showModal();
+        closeButton?.focus();
+      });
+    });
+
+    closeButton?.addEventListener("click", closeLightbox);
+    lightbox?.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+  </script>
+</BaseLayout>

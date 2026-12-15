@@ -1,0 +1,124 @@
+---
+interface Props {
+  language?: "en" | "ja";
+}
+
+const { language = "en" } = Astro.props;
+const navItems = language === "ja"
+  ? [
+      { label: "ホーム", href: "/ja#home" },
+      { label: "ケア", href: "/ja#services" },
+      { label: "お問い合わせ", href: "/ja#contact" },
+    ]
+  : [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+    ];
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isJapanese = language === "ja";
+---
+
+<header class="sticky top-0 z-50 border-b border-charcoal/10 bg-cream/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-3 sm:px-8 lg:px-10">
+    <a href="/" class="flex min-h-12 shrink-0 items-center gap-2 no-underline sm:gap-3" aria-label="Sakura Gardens Villa home">
+      <img src="/images/sakura-mark.svg" width="42" height="42" alt="" aria-hidden="true" class="h-9 w-9 shrink-0 sm:h-[42px] sm:w-[42px]" />
+      <span class="leading-tight">
+        <span class="block whitespace-nowrap font-heading text-lg font-bold text-sage sm:text-2xl">Sakura Gardens</span>
+        <span class="block whitespace-nowrap text-[10px] font-semibold tracking-[0.12em] text-charcoal/65 sm:text-xs sm:tracking-[0.2em]">VILLA · CAMPBELL, CA</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+      {navItems.map((item) => {
+        const path = item.href.split("#")[0] || "/";
+        const active = currentPath === path;
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              "flex min-h-12 items-center rounded-full px-4 text-base font-semibold no-underline transition-colors hover:bg-sage-pale hover:text-sage",
+              active ? "bg-sage-pale text-sage" : "text-charcoal/80",
+            ]}
+            aria-current={active ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <a
+        href={isJapanese ? "/" : "/ja"}
+        lang={isJapanese ? "en" : "ja"}
+        class="flex min-h-12 items-center rounded-full px-3 font-semibold text-sage underline-offset-4 hover:underline"
+      >
+        {isJapanese ? "English" : "日本語"}
+      </a>
+      <a
+        href={isJapanese ? "/ja#contact" : "/contact#tour-request"}
+        class="ml-2 inline-flex min-h-12 items-center justify-center rounded-full bg-sakura-deep px-5 font-bold text-white no-underline shadow-sm transition hover:bg-[#A95458]"
+      >
+        {isJapanese ? "見学を相談" : "Schedule a Tour"}
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <a
+        href="/contact#tour-request"
+        class="inline-flex min-h-12 items-center justify-center rounded-full bg-sakura-deep px-4 text-sm font-bold text-white no-underline"
+      >
+        Visit us
+      </a>
+      <button
+        type="button"
+        class="inline-flex min-h-12 min-w-12 items-center justify-center rounded-full border border-charcoal/20 bg-white text-charcoal"
+        aria-label={isJapanese ? "ナビゲーションを開く" : "Open navigation menu"}
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        data-menu-toggle
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-navigation"
+    class="border-t border-charcoal/10 bg-cream px-5 py-3 lg:hidden"
+    aria-label={isJapanese ? "モバイルナビゲーション" : "Mobile navigation"}
+    data-mobile-menu
+    hidden
+  >
+    <div class="mx-auto grid max-w-7xl gap-1">
+      {navItems.map((item) => {
+        const path = item.href.split("#")[0] || "/";
+        const active = currentPath === path;
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              "flex min-h-12 items-center rounded-lg px-4 font-semibold no-underline",
+              active ? "bg-sage-pale text-sage" : "text-charcoal",
+            ]}
+            aria-current={active ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+      <a
+        href={isJapanese ? "/" : "/ja"}
+        lang={isJapanese ? "en" : "ja"}
+        class="flex min-h-12 items-center px-4 font-semibold text-sage underline-offset-4 hover:underline"
+      >
+        {isJapanese ? "English" : "日本語のご案内"}
+      </a>
+      <a href="tel:+16698697070" class="flex min-h-12 items-center px-4 font-semibold text-sage no-underline">
+        {isJapanese ? "電話で相談 (669) 869-7070" : "Call (669) 869-7070"}
+      </a>
+    </div>
+  </nav>
+</header>

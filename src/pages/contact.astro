@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Contact & Schedule a Visit"
+  description="Contact Sakura Gardens Villa in Campbell, California. Call, email, find visiting information, or request a personal tour."
+>
+  <section class="bg-sage-pale">
+    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
+      <p class="text-sm font-bold uppercase tracking-[0.2em] text-sakura-deep">Contact &amp; visits</p>
+      <h1 class="mt-3 max-w-3xl text-5xl font-semibold text-sage-dark sm:text-6xl">We’re here to listen, answer, and welcome you in.</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/80">Choosing care is personal. Reach out with what’s on your mind, and we’ll make time for a kind, unhurried conversation.</p>
+      <a href="#tour-request" class="mt-7 inline-flex min-h-14 items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white no-underline hover:bg-[#A95458]">Request a tour</a>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:px-10 lg:py-20">
+    <aside class="space-y-5">
+      <div class="rounded-3xl bg-white p-6 shadow-card">
+        <h2 class="font-heading text-2xl font-semibold text-sage-dark">Talk with us</h2>
+        <p class="mt-3 text-base text-charcoal/70">Call our team for care questions or to arrange a visit.</p>
+        <a href="tel:+16698697070" class="mt-2 inline-flex min-h-12 items-center text-xl font-bold text-sage underline underline-offset-4">(669) 869-7070</a>
+        <p class="mt-2 text-sm text-charcoal/65">Fax: <a href="tel:+14083794109" class="font-semibold underline underline-offset-4">(408) 379-4109</a></p>
+      </div>
+      <div class="rounded-3xl bg-white p-6 shadow-card">
+        <h2 class="font-heading text-2xl font-semibold text-sage-dark">Write to us</h2>
+        <a href="mailto:sakuragardensvilla@gmail.com" class="mt-2 inline-flex min-h-12 items-center break-all font-semibold text-sage underline underline-offset-4">sakuragardensvilla@gmail.com</a>
+      </div>
+      <div class="rounded-3xl bg-white p-6 shadow-card">
+        <h2 class="font-heading text-2xl font-semibold text-sage-dark">Find our home</h2>
+        <address class="mt-3 text-lg not-italic leading-relaxed text-charcoal/80">531 N. Central Avenue<br />Campbell, CA 95008</address>
+        <p class="mt-4 border-t border-charcoal/10 pt-4 text-base leading-relaxed text-charcoal/70"><strong class="text-charcoal">Visiting:</strong> Visits are welcome by appointment. Please call ahead so we can greet you and coordinate a time that works for your family and residents.</p>
+        <p class="mt-3 text-sm font-semibold text-sage-dark">California RCFE License #435202531</p>
+      </div>
+    </aside>
+
+    <div id="tour-request" class="scroll-mt-28 rounded-[2rem] bg-white p-6 shadow-card sm:p-9">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-sakura-deep">A good first step</p>
+      <h2 class="mt-2 font-heading text-4xl font-semibold text-sage-dark">Request a conversation or tour</h2>
+      <p class="mt-3 text-base leading-relaxed text-charcoal/70">Tell us a little about what you’re looking for. Your email app will open with your message addressed to our team so you can review and send it.</p>
+
+      <form class="mt-7 space-y-5" data-tour-form>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="first-name" class="mb-1 block font-semibold">First name <span aria-hidden="true" class="text-sakura-deep">*</span></label>
+            <input id="first-name" name="firstName" autocomplete="given-name" required class="min-h-12 w-full rounded-xl border border-charcoal/20 bg-cream px-4 text-lg" />
+          </div>
+          <div>
+            <label for="last-name" class="mb-1 block font-semibold">Last name <span aria-hidden="true" class="text-sakura-deep">*</span></label>
+            <input id="last-name" name="lastName" autocomplete="family-name" required class="min-h-12 w-full rounded-xl border border-charcoal/20 bg-cream px-4 text-lg" />
+          </div>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="email" class="mb-1 block font-semibold">Email <span aria-hidden="true" class="text-sakura-deep">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required class="min-h-12 w-full rounded-xl border border-charcoal/20 bg-cream px-4 text-lg" />
+          </div>
+          <div>
+            <label for="phone" class="mb-1 block font-semibold">Phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" class="min-h-12 w-full rounded-xl border border-charcoal/20 bg-cream px-4 text-lg" />
+          </div>
+        </div>
+        <div>
+          <label for="inquiry-type" class="mb-1 block font-semibold">How can we help? <span aria-hidden="true" class="text-sakura-deep">*</span></label>
+          <select id="inquiry-type" name="inquiryType" required class="min-h-12 w-full rounded-xl border border-charcoal/20 bg-cream px-4 text-lg">
+            <option value="">Choose a topic</option>
+            <option>Schedule a tour</option>
+            <option>Care and services</option>
+            <option>Room availability</option>
+            <option>Respite care</option>
+            <option>Other question</option>
+          </select>
+        </div>
+        <div>
+          <label for="message" class="mb-1 block font-semibold">Message <span aria-hidden="true" class="text-sakura-deep">*</span></label>
+          <textarea id="message" name="message" rows="5" required class="w-full rounded-xl border border-charcoal/20 bg-cream px-4 py-3 text-lg" placeholder="What would you like us to know?"></textarea>
+        </div>
+        <button type="submit" class="inline-flex min-h-14 w-full items-center justify-center rounded-full bg-sakura-deep px-7 text-lg font-bold text-white transition hover:bg-[#A95458] sm:w-auto">Prepare my message</button>
+        <p class="text-sm leading-relaxed text-charcoal/65">This form does not store or transmit your information. It prepares a message in your email app; please review and send it there.</p>
+        <p class="text-base font-semibold text-sage-dark" role="status" aria-live="polite" data-form-status></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10">
+      <div class="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-sakura-deep">Visit Sakura Gardens Villa</p>
+          <h2 class="mt-2 font-heading text-3xl font-semibold text-sage-dark">531 N. Central Avenue, Campbell</h2>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=531+N.+Central+Avenue%2C+Campbell%2C+CA+95008" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-12 items-center font-semibold text-sage underline underline-offset-4">Open directions in Google Maps</a>
+      </div>
+      <iframe
+        title="Map showing the area around Sakura Gardens Villa in Campbell, California"
+        src="https://www.google.com/maps?q=531%20N.%20Central%20Avenue%2C%20Campbell%2C%20CA%2095008&output=embed"
+        class="h-[320px] w-full rounded-3xl border-0 bg-sage-pale sm:h-[400px]"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen
+      ></iframe>
+    </div>
+  </section>
+
+  <script>
+    const tourForm = document.querySelector<HTMLFormElement>("[data-tour-form]");
+    const statusMessage = document.querySelector<HTMLElement>("[data-form-status]");
+
+    tourForm?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!tourForm.reportValidity()) return;
+
+      const formData = new FormData(tourForm);
+      const firstName = String(formData.get("firstName") ?? "").trim();
+      const lastName = String(formData.get("lastName") ?? "").trim();
+      const email = String(formData.get("email") ?? "").trim();
+      const phone = String(formData.get("phone") ?? "").trim();
+      const inquiryType = String(formData.get("inquiryType") ?? "");
+      const message = String(formData.get("message") ?? "").trim();
+      const subject = encodeURIComponent(`${inquiryType} — ${firstName} ${lastName}`);
+      const body = encodeURIComponent(
+        `Name: ${firstName} ${lastName}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nInquiry: ${inquiryType}\n\n${message}`,
+      );
+
+      if (statusMessage) {
+        statusMessage.textContent = "Your email app should open with your message ready. Please review it and press Send to contact us.";
+      }
+      window.location.href = `mailto:sakuragardensvilla@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,135 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: "en" | "ja";
+}
+
+const { title, description, lang = "en" } = Astro.props;
+const pageTitle = title === "Sakura Gardens Villa"
+  ? title
+  : `${title} | Sakura Gardens Villa`;
+const canonicalUrl = new URL(Astro.url.pathname, "https://sakuragardensvilla.com").toString();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FAF8F5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/images/sakura-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="bg-cream font-sans text-charcoal antialiased">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Navbar language={lang} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer language={lang} />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    font-size: 17px;
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  a,
+  button {
+    min-height: 48px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #c96f72;
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 0.75rem;
+    left: 0.75rem;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    transform: translateY(-160%);
+    border-radius: 0.5rem;
+    background: #262626;
+    color: #fff;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const mobileMenu = document.querySelector<HTMLElement>("[data-mobile-menu]");
+
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      mobileMenu.hidden = isExpanded;
+    });
+
+    mobileMenu.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement).closest("a")) {
+        mobileMenu.hidden = true;
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+</script>
