@@ -73,9 +73,23 @@ const filters = isJapanese
   </div>
 
   <p class="mt-8 text-base leading-relaxed text-charcoal/65">
-    {isJapanese
-      ? "掲載画像はイメージをお伝えするためのイラストです。実際の写真を追加する際は、galleryPhotos.ts の画像パスと英語・日本語の代替テキストを更新してください。"
-      : "These locally created illustrations are temporary photo slots. Replace their image paths with current, consented photos and update both English and Japanese alt text in galleryPhotos.ts."}
+    {isJapanese ? (
+      <>
+        注：掲載画像は雰囲気をお伝えするためのイラストです。施設の写真は近日公開予定です。ぜひ
+        <a href={sitePath("/ja#contact")} class="font-semibold text-sage-dark underline underline-offset-4">お問い合わせ</a>
+        いただくか、
+        <a href={sitePath("/ja#contact")} class="font-semibold text-sage-dark underline underline-offset-4">ご見学を予約</a>
+        のうえ、実際の施設をご覧ください。
+      </>
+    ) : (
+      <>
+        Note: The images shown above are artistic illustrations. Photographs of our facility are coming soon—please
+        <a href={sitePath("/contact/")} class="font-semibold text-sage-dark underline underline-offset-4"> contact us</a>
+        {" "}or{" "}
+        <a href={sitePath("/contact#tour-request")} class="font-semibold text-sage-dark underline underline-offset-4">schedule a visit</a>
+        {" "}to see our home in person.
+      </>
+    )}
   </p>
 </section>
 
