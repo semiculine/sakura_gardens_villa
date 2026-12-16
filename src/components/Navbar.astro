@@ -12,6 +12,7 @@ const isJapanese = language === "ja";
 const navItems = language === "ja"
   ? [
       { label: "ホーム", href: "/ja#home" },
+      { label: "私たちについて", href: "/ja#about" },
       { label: "ケア内容", href: "/ja#care" },
       { label: "施設の雰囲気", href: "/ja#atmosphere" },
       { label: "お問い合わせ", href: "/ja#contact" },
@@ -35,7 +36,13 @@ const currentPath = routePath.replace(/\/$/, "") || "/";
 <header class:list={["site-header sticky top-0 z-50 border-b border-ai-iro/10 backdrop-blur-md", isJapanese ? "bg-cream/95" : "bg-cream/85"]}>
   <div class="navbar-inner mx-auto flex max-w-7xl items-center justify-between gap-2 px-5 py-3 sm:gap-5 sm:px-8 lg:px-10">
     <a href={homeHref} class="navbar-brand flex min-h-12 shrink-0 items-center gap-1 no-underline sm:gap-3" aria-label={isJapanese ? "日本語ページのトップへ" : "Sakura Gardens Villa home"}>
-      <img src={sitePath("/images/sakura-mark.svg")} width="42" height="42" alt="" aria-hidden="true" class="navbar-mark h-8 w-8 shrink-0 sm:h-[42px] sm:w-[42px]" />
+      <img
+        src="/images/brand-logo.jpeg"
+        width="42"
+        height="42"
+        alt={isJapanese ? "Sakura Gardens Villa のブランドマーク" : "Sakura Gardens Villa brand emblem"}
+        class="navbar-mark h-8 w-8 shrink-0 rounded-lg object-cover sm:h-[42px] sm:w-[42px]"
+      />
       <span class="leading-tight">
         <span class="navbar-brand-name block whitespace-nowrap font-heading text-base font-bold text-ai-iro sm:text-2xl">Sakura Gardens</span>
         <span class="navbar-brand-location block whitespace-nowrap text-[10px] font-semibold tracking-[0.02em] text-charcoal/65 sm:text-xs sm:tracking-[0.2em]">VILLA · CAMPBELL, CA</span>

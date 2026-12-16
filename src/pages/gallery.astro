@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeaderHero from "../components/PageHeaderHero.astro";
 import PhotoGallery from "../components/PhotoGallery.astro";
 ---
 
@@ -7,13 +8,11 @@ import PhotoGallery from "../components/PhotoGallery.astro";
   title="Photo Gallery"
   description="Browse illustrations of Sakura Gardens Villa's shared spaces, meals, rooms, and Japanese cultural themes while we prepare current facility photos."
 >
-  <section class="page-header-pattern">
-    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
-      <p class="text-sm font-bold uppercase tracking-[0.2em] text-ai-iro">A glimpse of our home</p>
-      <h1 class="mt-3 max-w-3xl text-5xl font-semibold text-sage-dark sm:text-6xl">Spaces made for comfort and connection.</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/80">Explore the kinds of spaces that make a residential home feel welcoming. These are locally created illustrations, not photographs of the facility; please visit us to see Sakura Gardens Villa in person.</p>
-    </div>
-  </section>
+  <PageHeaderHero image="/images/gallery-header.jpg" imageAlt="A Japanese pagoda and Mount Fuji framed by cherry blossoms.">
+    <p class="text-sm font-bold uppercase tracking-[0.2em] text-ai-iro">A glimpse of our home</p>
+    <h1 class="mt-3 max-w-3xl text-5xl font-semibold text-sage-dark sm:text-6xl">Spaces made for comfort and connection.</h1>
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/80">Explore the kinds of spaces that make a residential home feel welcoming. These are locally created illustrations, not photographs of the facility; please visit us to see Sakura Gardens Villa in person.</p>
+  </PageHeaderHero>
 
   <PhotoGallery language="en" />
 </BaseLayout>

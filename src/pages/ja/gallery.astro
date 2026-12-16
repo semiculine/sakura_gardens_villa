@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHeaderHero from "../../components/PageHeaderHero.astro";
 import PhotoGallery from "../../components/PhotoGallery.astro";
 ---
 
@@ -8,13 +9,11 @@ import PhotoGallery from "../../components/PhotoGallery.astro";
   description="Sakura Gardens Villa の共有スペースや居室、日本のお茶の時間、文化を感じる風景をイラストでご紹介します。"
   lang="ja"
 >
-  <section class="page-header-pattern">
-    <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-10 lg:py-20">
-      <p class="text-base font-bold tracking-wide text-ai-iro">施設・暮らしの雰囲気</p>
-      <h1 class="mt-3 max-w-3xl text-4xl font-semibold text-ai-iro sm:text-5xl">日々の暮らしを彩る、空間と文化。</h1>
-      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/80">共有スペースや居室、お茶の時間、日本文化や季節を感じる風景をご紹介します。掲載画像は実際の施設写真ではなく、雰囲気をお伝えするためのイラストです。</p>
-    </div>
-  </section>
+  <PageHeaderHero image="/images/gallery-header.jpg" imageAlt="桜に囲まれた五重塔と富士山の風景。">
+    <p class="text-base font-bold tracking-wide text-ai-iro">施設・暮らしの雰囲気</p>
+    <h1 class="mt-3 max-w-3xl text-4xl font-semibold text-ai-iro sm:text-5xl">日々の暮らしを彩る、空間と文化。</h1>
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-charcoal/80">共有スペースや居室、お茶の時間、日本文化や季節を感じる風景をご紹介します。掲載画像は実際の施設写真ではなく、雰囲気をお伝えするためのイラストです。</p>
+  </PageHeaderHero>
 
   <PhotoGallery language="ja" />
 </BaseLayout>
