@@ -11,14 +11,12 @@ const isJapanese = language === "ja";
 const filters = isJapanese
   ? [
       { id: "all", label: "すべて" },
-      { id: "garden", label: "庭園" },
       { id: "common", label: "共有スペース" },
       { id: "culture", label: "日本の文化" },
       { id: "room", label: "居室" },
     ]
   : [
       { id: "all", label: "All spaces" },
-      { id: "garden", label: "Gardens" },
       { id: "common", label: "Common areas" },
       { id: "culture", label: "Japanese culture" },
       { id: "room", label: "Rooms" },
@@ -105,7 +103,7 @@ const filters = isJapanese
       data-lightbox-close
     >×</button>
   </div>
-  <img src={sitePath("/images/garden.svg")} alt="" class="max-h-[78vh] w-full rounded-2xl object-contain" data-lightbox-image />
+  <img src={sitePath("/images/common-room.svg")} alt="" class="max-h-[78vh] w-full rounded-2xl object-contain" data-lightbox-image />
 </dialog>
 
 <script>
